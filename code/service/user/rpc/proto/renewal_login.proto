@@ -1,0 +1,29 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+message ReissueTokenRequest{
+   
+  string EnvType = 1;
+   
+  string UserId = 2;
+   
+  string PlatformId = 3;
+   
+  string OldToken = 4;
+   
+  string TenantId = 5;
+   
+  int64 ExpireTime = 6;
+}
+
+message ReissueTokenResponse{
+   
+  string token = 3;
+}
+
+ 
+service RenewalLogin{
+  rpc ReissueToken(ReissueTokenRequest)returns(ReissueTokenResponse);
+}

@@ -1,0 +1,94 @@
+import "@vue/runtime-core";
+
+export {};
+
+declare module "@vue/runtime-core" {
+  export interface GlobalComponents {
+    AiDistillation: (typeof import("./src/components/AiDistillation/index.vue"))["default"];
+    ArticlePreviewDialog: (typeof import("./src/components/ArticlePreviewDialog/index.vue"))["default"];
+    BatchTopicGenerator: (typeof import("./src/components/BatchTopicGenerator/index.vue"))["default"];
+    CloudMediaPicker: (typeof import("./src/components/CloudMediaPicker/index.vue"))["default"];
+    ElAlert: (typeof import("element-plus/es"))["ElAlert"];
+    ElAside: (typeof import("element-plus/es"))["ElAside"];
+    ElAvatar: (typeof import("element-plus/es"))["ElAvatar"];
+    ElBadge: (typeof import("element-plus/es"))["ElBadge"];
+    ElBreadcrumb: (typeof import("element-plus/es"))["ElBreadcrumb"];
+    ElBreadcrumbItem: (typeof import("element-plus/es"))["ElBreadcrumbItem"];
+    ElButton: (typeof import("element-plus/es"))["ElButton"];
+    ElCarousel: (typeof import("element-plus/es"))["ElCarousel"];
+    ElCarouselItem: (typeof import("element-plus/es"))["ElCarouselItem"];
+    ElCheckbox: (typeof import("element-plus/es"))["ElCheckbox"];
+    ElCheckboxGroup: (typeof import("element-plus/es"))["ElCheckboxGroup"];
+    ElCol: (typeof import("element-plus/es"))["ElCol"];
+    ElCollapse: (typeof import("element-plus/es"))["ElCollapse"];
+    ElCollapseItem: (typeof import("element-plus/es"))["ElCollapseItem"];
+    ElColorPicker: (typeof import("element-plus/es"))["ElColorPicker"];
+    ElDatePicker: (typeof import("element-plus/es"))["ElDatePicker"];
+    ElDescriptions: (typeof import("element-plus/es"))["ElDescriptions"];
+    ElDescriptionsItem: (typeof import("element-plus/es"))["ElDescriptionsItem"];
+    ElDialog: (typeof import("element-plus/es"))["ElDialog"];
+    ElDivider: (typeof import("element-plus/es"))["ElDivider"];
+    ElDrawer: (typeof import("element-plus/es"))["ElDrawer"];
+    ElDropdown: (typeof import("element-plus/es"))["ElDropdown"];
+    ElDropdownItem: (typeof import("element-plus/es"))["ElDropdownItem"];
+    ElDropdownMenu: (typeof import("element-plus/es"))["ElDropdownMenu"];
+    ElEmpty: (typeof import("element-plus/es"))["ElEmpty"];
+    ElForm: (typeof import("element-plus/es"))["ElForm"];
+    ElFormItem: (typeof import("element-plus/es"))["ElFormItem"];
+    ElIcon: (typeof import("element-plus/es"))["ElIcon"];
+    ElImage: (typeof import("element-plus/es"))["ElImage"];
+    ElImageViewer: (typeof import("element-plus/es"))["ElImageViewer"];
+    ElInput: (typeof import("element-plus/es"))["ElInput"];
+    ElInputNumber: (typeof import("element-plus/es"))["ElInputNumber"];
+    ElLink: (typeof import("element-plus/es"))["ElLink"];
+    ElMenu: (typeof import("element-plus/es"))["ElMenu"];
+    ElMenuItem: (typeof import("element-plus/es"))["ElMenuItem"];
+    ElOption: (typeof import("element-plus/es"))["ElOption"];
+    ElPagination: (typeof import("element-plus/es"))["ElPagination"];
+    ElPopover: (typeof import("element-plus/es"))["ElPopover"];
+    ElProgress: (typeof import("element-plus/es"))["ElProgress"];
+    ElRadio: (typeof import("element-plus/es"))["ElRadio"];
+    ElRadioButton: (typeof import("element-plus/es"))["ElRadioButton"];
+    ElRadioGroup: (typeof import("element-plus/es"))["ElRadioGroup"];
+    ElResult: (typeof import("element-plus/es"))["ElResult"];
+    ElRow: (typeof import("element-plus/es"))["ElRow"];
+    ElScrollbar: (typeof import("element-plus/es"))["ElScrollbar"];
+    ElSegmented: (typeof import("element-plus/es"))["ElSegmented"];
+    ElSelect: (typeof import("element-plus/es"))["ElSelect"];
+    ElSkeleton: (typeof import("element-plus/es"))["ElSkeleton"];
+    ElSkeletonItem: (typeof import("element-plus/es"))["ElSkeletonItem"];
+    ElSlider: (typeof import("element-plus/es"))["ElSlider"];
+    ElSplitter: (typeof import("element-plus/es"))["ElSplitter"];
+    ElSplitterPanel: (typeof import("element-plus/es"))["ElSplitterPanel"];
+    ElSubMenu: (typeof import("element-plus/es"))["ElSubMenu"];
+    ElSwitch: (typeof import("element-plus/es"))["ElSwitch"];
+    ElTable: (typeof import("element-plus/es"))["ElTable"];
+    ElTableColumn: (typeof import("element-plus/es"))["ElTableColumn"];
+    ElTabPane: (typeof import("element-plus/es"))["ElTabPane"];
+    ElTabs: (typeof import("element-plus/es"))["ElTabs"];
+    ElTag: (typeof import("element-plus/es"))["ElTag"];
+    ElTimePicker: (typeof import("element-plus/es"))["ElTimePicker"];
+    ElTooltip: (typeof import("element-plus/es"))["ElTooltip"];
+    ElTree: (typeof import("element-plus/es"))["ElTree"];
+    ElTreeSelect: (typeof import("element-plus/es"))["ElTreeSelect"];
+    ElTreeV2: (typeof import("element-plus/es"))["ElTreeV2"];
+    FChooseFile: (typeof import("./src/components/FChooseFile/FChooseFile.vue"))["default"];
+    FImage: (typeof import("./src/components/f-image/f-image.vue"))["default"];
+    FitMenuItem: (typeof import("./src/components/fit-menu-item/fit-menu-item.vue"))["default"];
+    FLoading: (typeof import("./src/components/f-loading/f-loading.vue"))["default"];
+    FStatusBadge: (typeof import("./src/components/f-status-badge/index.vue"))["default"];
+    FSvgIcon: (typeof import("./src/components/f-svg-icon/f-svg-icon.vue"))["default"];
+    FToast: (typeof import("./src/components/f-toast/f-toast.vue"))["default"];
+    KeywordExpander: (typeof import("./src/components/KeywordExpander/index.vue"))["default"];
+    ManyColContainer: (typeof import("./src/components/many-col-container/many-col-container.vue"))["default"];
+    MdEditor: (typeof import("./src/components/MdEditor/index.vue"))["default"];
+    RouterLink: (typeof import("vue-router"))["RouterLink"];
+    RouterView: (typeof import("vue-router"))["RouterView"];
+    SelectDocumentCenter: (typeof import("./src/components/select-document-center/index.vue"))["default"];
+    SliderCaptcha: (typeof import("./src/components/SliderCaptcha/index.vue"))["default"];
+    UploadFileSelector: (typeof import("./src/components/UploadFileSelector/index.vue"))["default"];
+  }
+  export interface ComponentCustomProperties {
+    vLoading: (typeof import("element-plus/es"))["ElLoadingDirective"];
+  }
+}

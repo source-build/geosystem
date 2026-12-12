@@ -1,0 +1,60 @@
+etcd:
+  addrs:
+    - ""  # 填写：etcd 地址，如 127.0.0.1:2379
+service:
+  port: 9191
+  type: "api"
+  name: "gateway"
+  # 对于第三方接口，需要指定一个特定的前缀：/openapi，这个前缀需要位于服务根目录下。
+  interior_rule: "openapi"
+  # 限制同端单设备在线(同一类型的设备只能有一台在线，其他会被强制下线)
+  singleDeviceOnline: false
+# 第三方开放平台访问网关时校验
+# 当第三方开放平台需要访问应用时，必须以指定的路径名称的url开始，当网关匹配到相同的路径名称时，会通过 ip 白名单来校验是否拥有权限。
+openapi:
+  # 校验的路径名称
+  name: "openapi"
+  # ip白名单，只有这些ip才能访问路径名称为 openapi 的资源。
+  whiteList:
+    - "*"
+# 隐私目录列表(互联网不允许访问这些目录开头的路由)
+PrivacyDirs:
+  - "lan"
+redis:
+  addr: ""  # 填写：连接地址，如 127.0.0.1:6379
+  username: ""
+  pwd: ""  # 填写：密码
+  db: 0
+# 是否开启强制IP校验
+# 开启后，重新签发token时，如果与上一次IP不同，将无法签发
+IPVerification: false
+Jwt:
+  signing: ""  # 填写：JWT 签名密钥：随机字符串，网关与 user 服务必须一致
+# 通用的路由配置
+# 因为有一些路由不需要鉴权，比如登录，注册等，为了统一格式
+# 比如指定某个特定名称的路由组作为公开的
+# 格式：服务名/路由/路由/路由，如 user/common/loginlogic
+# 假设common作为公开的路由，那么配置应为 item = 1,name = common，这样，common所有下级都不进行鉴权
+common:
+  # 识别的位置，注意 索引从0开始
+  item: 1
+  # 识别名称
+  name: "common"
+logger:
+  filename: "logs/app.log"
+  # 单文件最大容量,单位是MB
+  maxSize: 5
+  # 保留旧日志文件的最大天数
+  maxAge: 5
+  # 最大保留过期文件个数
+  maxBackups: 3
+  # 是否对日志文件进行压缩归档
+  compress: true
+gRPC:
+  # one-way:TLS单向认证 mTLS:TLS双向认证
+  tlsType: "mTLS"
+  certFile: "keys/client.crt"
+  keyFile: "keys/client.key"
+  caFile: "keys/ca.crt"
+  serverNameOverride: "sourcebuild.cn"
+

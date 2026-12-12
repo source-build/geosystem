@@ -1,0 +1,194 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message GetCloudImagesRequest {
+   
+  uint64 UserId = 1;
+   
+  string TenantId = 2;
+   
+  uint64 FolderId = 3;
+   
+  int32 Count = 4;
+}
+
+ 
+message CloudImageItem {
+   
+  string Id = 1;
+   
+  string FileName = 2;
+   
+  string StorageKey = 3;
+   
+  string PresignedUrl = 4;
+   
+  string FileExt = 5;
+   
+  string MimeType = 6;
+}
+
+ 
+message GetCloudImagesResponse {
+  int32 Code = 1;
+   
+  repeated CloudImageItem Images = 2;
+}
+
+ 
+message GetUploadURLRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  string FileName = 3;
+  string Directory = 4;
+  string ContentType = 5;
+  int32 NameMode = 6;
+}
+
+message GetUploadURLResponse {
+  int32 Code = 1;
+  string Url = 2;         
+  string Key = 3;         
+  string ObjectName = 4;  
+  string AccessUrl = 5;   
+}
+
+message SaveCloudFileRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  string Key = 3;
+  string CoverUrl = 4;
+}
+
+message SaveCloudFileResponse {
+  int32 Code = 1;
+  string AccessUrl = 2;
+}
+
+message GetCloudFilesByKeysRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  repeated string StorageKeys = 3;
+  bool RewriteACL = 4; // 重写匹配文件为公有读(默认false不处理)
+  bool ImagesOnly = 5; // 只处理归属于当前租户和用户的图片。
+}
+
+message CloudFileItem {
+  string StorageKey = 1;
+  string Url = 2;
+  string FileName = 3;
+  string Id = 4;  
+}
+
+message GetCloudFilesByKeysResponse {
+  int32 Code = 1;
+  repeated CloudFileItem Files = 2;
+  bool ImagesOnly = 3; // 服务端确认执行了图片类型限定。
+}
+
+message CheckCloudStorageRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+}
+
+message CheckCloudStorageResponse {
+  int32 Code = 1;
+  int64 Used = 2;       
+  int64 Quota = 3;      
+  bool Sufficient = 4;  
+}
+
+message DeleteCloudFilesRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  repeated string Ids = 3;  
+}
+
+message DeleteCloudFilesResponse {
+  int32 Code = 1;
+  int32 Deleted = 2;  
+}
+
+message DeleteCloudFilesByKeysRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  repeated string Keys = 3;  
+}
+
+message DeleteCloudFilesByKeysResponse {
+  int32 Code = 1;
+  int32 Deleted = 2;  
+}
+
+message CopyCloudFilesRequest {
+  uint64 FromUserId = 1;  
+  string TenantId = 2;
+  uint64 ToUserId = 3;  
+  repeated string Keys = 4;  
+}
+
+message CopyCloudFileItem {
+  string SourceKey = 1;  
+  string Key = 2;  
+}
+
+message CopyCloudFilesResponse {
+  int32 Code = 1;
+  repeated CopyCloudFileItem Files = 2;
+}
+
+message ChargeSiteBuildStorageRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  uint64 BuildId = 3;
+  string StorageKey = 4;
+  int64 SizeBytes = 5;
+  string OperationId = 6;
+}
+
+message ChargeSiteBuildStorageResponse {
+  int32 Code = 1;
+  bool AlreadyCharged = 2;
+  int64 Used = 3;
+}
+
+message ReleaseSiteBuildStorageRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  string OperationId = 3;
+}
+
+message ReleaseSiteBuildStorageResponse {
+  int32 Code = 1;
+  bool AlreadyReleased = 2;
+  int64 Used = 3;
+}
+
+message ChargeSiteContentStorageRequest {
+  uint64 UserId = 1;
+  string TenantId = 2;
+  uint64 ProjectId = 3;
+  string StorageKey = 4;
+  int64 SizeBytes = 5;
+  string OperationId = 6;
+}
+
+ 
+service CloudFolder {
+  rpc GetCloudImages(GetCloudImagesRequest) returns (GetCloudImagesResponse);
+  rpc GetUploadURL(GetUploadURLRequest) returns (GetUploadURLResponse);
+  rpc SaveCloudFile(SaveCloudFileRequest) returns (SaveCloudFileResponse);
+  rpc GetCloudFilesByKeys(GetCloudFilesByKeysRequest) returns (GetCloudFilesByKeysResponse);
+  rpc CheckCloudStorage(CheckCloudStorageRequest) returns (CheckCloudStorageResponse);
+  rpc DeleteCloudFiles(DeleteCloudFilesRequest) returns (DeleteCloudFilesResponse);
+  rpc DeleteCloudFilesByKeys(DeleteCloudFilesByKeysRequest) returns (DeleteCloudFilesByKeysResponse);
+  rpc CopyCloudFiles(CopyCloudFilesRequest) returns (CopyCloudFilesResponse);
+  rpc ChargeSiteBuildStorage(ChargeSiteBuildStorageRequest) returns (ChargeSiteBuildStorageResponse);
+  rpc ReleaseSiteBuildStorage(ReleaseSiteBuildStorageRequest) returns (ReleaseSiteBuildStorageResponse);
+  rpc ChargeSiteContentStorage(ChargeSiteContentStorageRequest) returns (ChargeSiteBuildStorageResponse);
+  rpc ReleaseSiteContentStorage(ReleaseSiteBuildStorageRequest) returns (ReleaseSiteBuildStorageResponse);
+}

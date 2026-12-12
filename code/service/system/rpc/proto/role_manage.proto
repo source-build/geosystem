@@ -1,0 +1,34 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;systempb";
+
+message CommonRoleIdRequest{
+  uint64 id = 1;
+}
+
+
+
+message CommonRoleAliasRequest{
+  string alias = 1;
+}
+
+message CheckRoleExistRequest{
+  string role = 1;
+}
+
+message CheckRoleExistResponse{
+  bool exist = 1;
+}
+
+message CommonRoleManageResponse{
+  bytes result = 3;  
+}
+
+ 
+service RoleManage{
+  rpc getRoleInfoById(CommonRoleIdRequest)returns(CommonRoleManageResponse);
+  rpc getRoleInfoByAlias(CommonRoleAliasRequest)returns(CommonRoleManageResponse);
+  rpc getRolesById(CommonRoleIdRequest)returns(CommonRoleManageResponse);
+  rpc checkRoleExist(CheckRoleExistRequest)returns(CheckRoleExistResponse);
+}

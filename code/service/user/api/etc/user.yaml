@@ -1,0 +1,51 @@
+etcd:
+  addrs:
+    - ""  # 填写：etcd 地址，如 127.0.0.1:2379
+service:
+  type: "api"
+  name: "user"
+  # 生产环境下限制用户登录间隔时间(分钟)
+  loginInterval: 1
+  # 限制同端单设备在线(同一类型的设备只能有一台在线，其他会被强制下线)
+  singleDeviceOnline: false
+mq:
+  rabbitmq: ""  # 填写：RabbitMQ 连接串，如 amqp://user:pass@127.0.0.1:5672/
+mysql:
+  address: ""  # 填写：数据库地址，如 127.0.0.1:3306
+  user: ""  # 填写：用户名
+  pass: ""  # 填写：密码
+  db: "sourcebuild-geo-user"
+  log: "logs/api/mysql.log"
+redis:
+  addr: ""  # 填写：连接地址，如 127.0.0.1:6379
+  username: ""
+  pwd: ""  # 填写：密码
+  db: 0
+postgres:
+  host: ""  # 填写：数据库/服务地址，如 127.0.0.1
+  port: "5432"
+  user: ""  # 填写：用户名
+  pass: ""  # 填写：密码
+  db: "sourcebuild-geo-core"
+  log: "logs/api/postgres.log"
+logger:
+  filename: "logs/api/app.log"
+  # 单文件最大容量,单位是MB
+  maxSize: 5
+  # 保留旧日志文件的最大天数
+  maxAge: 5
+  # 最大保留过期文件个数
+  maxBackups: 3
+  # 是否对日志文件进行压缩归档
+  compress: true
+jwt:
+  signing: ""  # 填写：JWT 签名密钥：随机字符串，网关与 user 服务必须一致
+  # 过期时间/小时
+  expiresAt: 6
+gRPC:
+  # one-way:TLS单向认证 mTLS:TLS双向认证
+  tlsType: "mTLS"
+  certFile: "keys/client.crt"
+  keyFile: "keys/client.key"
+  caFile: "keys/ca.crt"
+  serverNameOverride: "sourcebuild.cn"

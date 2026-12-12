@@ -1,0 +1,41 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message UserSettingItem {
+  string Key = 1;
+  string Value = 2;
+}
+
+ 
+message GetUserSettingRequest {
+  uint64 UserId = 1;
+  string Key = 2;
+}
+
+ 
+message GetUserSettingResponse {
+  int32 Code = 1;
+  string Value = 2;
+  bool Exists = 3;
+}
+
+ 
+message GetAllUserSettingsRequest {
+  uint64 UserId = 1;
+  repeated string Fields = 2;
+}
+
+ 
+message GetAllUserSettingsResponse {
+  int32 Code = 1;
+  repeated UserSettingItem Settings = 2;
+}
+
+ 
+service UserSetting {
+  rpc GetUserSetting(GetUserSettingRequest) returns (GetUserSettingResponse);
+  rpc GetAllUserSettings(GetAllUserSettingsRequest) returns (GetAllUserSettingsResponse);
+}

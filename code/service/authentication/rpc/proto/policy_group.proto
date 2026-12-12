@@ -1,0 +1,145 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = ".;authenticationpb";
+
+ 
+message GetRoleForUserByIdRequest {
+  uint64 id = 1;  
+}
+
+ 
+message PolicyGroupStringRequest {
+  string identifier = 1;  
+}
+
+ 
+message AddGroupingPoliciesRequest {
+  uint64 id = 1;    
+  bytes roles = 2;  
+}
+
+ 
+message RemoveGroupingPoliciesForUserRequest {
+  uint64 id = 1;    
+  bytes roles = 2;  
+}
+
+ 
+message AddRoleInheritanceRequest {
+  repeated StringList rules = 1;  
+}
+
+ 
+message AddRoleInheritanceResponse {
+  bool success = 1;  
+}
+
+ 
+message RemoveRoleInheritanceRequest {
+  repeated StringList rules = 1;  
+}
+
+ 
+message RemoveRoleInheritanceResponse {
+  bool success = 1;  
+}
+
+ 
+message UpdateRoleGroupingPoliciesNameRequest {
+  string old_role_name = 1;  
+  string new_role_name = 2;  
+}
+
+ 
+message RemoveRoleRequest {
+  string role_name = 1;  
+}
+
+ 
+message GetPermissionsForUserRequest {
+  string role_name = 1;  
+}
+
+ 
+message StringList {
+  repeated string items = 1;
+}
+
+ 
+message GetPermissionsForUserResponse {
+  bool success = 1;                   
+  repeated StringList result = 2;     
+}
+
+ 
+message AddPoliciesRequest {
+  repeated StringList rules = 1;  
+}
+
+ 
+message AddPoliciesResponse {
+  bool success = 1;  
+}
+
+ 
+message RemovePoliciesRequest {
+  repeated StringList rules = 1;  
+}
+
+ 
+message RemovePoliciesResponse {
+  bool success = 1;  
+}
+
+ 
+message RemovePoliciesByResourcesRequest {
+  repeated string resource_names = 1;  
+}
+
+ 
+message RemovePoliciesByResourcesResponse {
+  bool success = 1;  
+}
+
+ 
+message GetRoleForUserByIdResponse {
+  int32 code = 1;    
+  bytes result = 2;  
+}
+
+ 
+message CommonPolicyGroupResponse {
+  int32 code = 1;    
+  bytes result = 2;  
+}
+
+ 
+message GetAllGroupingPoliciesRequest {}
+
+ 
+message GetAllGroupingPoliciesResponse {
+  bool success = 1;                   
+  repeated StringList rules = 2;      
+}
+
+ 
+service PolicyGroup {
+  rpc RemoveGroupingPolicies(PolicyGroupStringRequest) returns (CommonPolicyGroupResponse);
+  rpc GetRoleForUserById(GetRoleForUserByIdRequest) returns (GetRoleForUserByIdResponse);
+
+  rpc AddGroupingPolicies(AddGroupingPoliciesRequest) returns (CommonPolicyGroupResponse);
+  rpc RemoveGroupingPoliciesForUser(RemoveGroupingPoliciesForUserRequest) returns (CommonPolicyGroupResponse);
+
+  rpc AddRoleInheritance(AddRoleInheritanceRequest) returns (AddRoleInheritanceResponse);
+  rpc RemoveRoleInheritance(RemoveRoleInheritanceRequest) returns (RemoveRoleInheritanceResponse);
+
+  rpc UpdateRoleGroupingPoliciesName(UpdateRoleGroupingPoliciesNameRequest) returns (CommonPolicyGroupResponse);
+  rpc RemoveRole(RemoveRoleRequest) returns (CommonPolicyGroupResponse);
+  rpc GetPermissionsForUser(GetPermissionsForUserRequest) returns (GetPermissionsForUserResponse);
+  rpc AddPolicies(AddPoliciesRequest) returns (AddPoliciesResponse);
+  rpc RemovePolicies(RemovePoliciesRequest) returns (RemovePoliciesResponse);
+  rpc RemovePoliciesByResources(RemovePoliciesByResourcesRequest) returns (RemovePoliciesByResourcesResponse);
+  rpc GetAllGroupingPolicies(GetAllGroupingPoliciesRequest) returns (GetAllGroupingPoliciesResponse);
+}

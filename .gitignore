@@ -1,0 +1,20 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 运行日志（服务运行时自动生成）
+logs/
+
+# gRPC 证书（首次部署用 code/scripts/gen-certs.sh 自行生成）
+keys/
+
+# 本地环境覆盖
+.env.local
+.env.*.local
+*.local
+
+# IDE 与系统文件
+.idea/
+.DS_Store
+.claude/

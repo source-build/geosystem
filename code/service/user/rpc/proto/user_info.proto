@@ -1,0 +1,110 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message UserInfoIdRequest{
+   
+  uint64 Id = 1;
+   
+  string PlatformId = 2;
+}
+
+ 
+message GetUserInfoRequest{
+   
+  UserInfoIdRequest UserIdOpt = 1;
+
+   
+  string Fields = 2;
+}
+
+ 
+message BatchGetUserInfoRequest{
+   
+  repeated uint64 Ids = 1;
+   
+  string Fields = 2;
+}
+
+ 
+message GetWechatJsOpenidRequest{
+   
+  UserInfoIdRequest UserIdOpt = 1;
+   
+  string UserType = 2;
+}
+
+ 
+message GetUserPlatformIdRequest{
+  uint64 UserId = 1;
+}
+
+ 
+message IsRoleUsedRequest{
+  string RoleName = 1;
+}
+
+message IsRoleUsedResponse{
+  bool Used = 1;
+}
+
+ 
+message GetUserPlatformIdResponse{
+  string PlatformId = 1;
+}
+
+message GetUserWechatJsOpenidResponse{
+  int32 Code = 2;  
+  string Openid = 1;
+}
+
+message GetMerchantWechatMPOpenidResponse{
+  int32 Code = 2;  
+  string Openid = 1;
+}
+
+
+message GetUserAlipayMpOpenidResponse{
+  int32 Code = 2;  
+  string Openid = 1;
+}
+
+message GetUserPhoneResponse{
+  int32 Code = 1;  
+  string Phone = 2;
+}
+
+message UserInfoSuccessResponse{
+  bool Success = 1;
+}
+
+message UserInfoByteResponse{
+  bytes Result = 1;
+}
+
+ 
+message SyncUserRolesRequest{
+  uint64 UserId = 1;
+  string Roles = 2;  
+}
+
+message SyncUserRolesResponse{
+  bool Success = 1;
+}
+
+ 
+service UserInfo{
+  rpc GetUserInfo(GetUserInfoRequest)returns(UserInfoByteResponse);
+  rpc BatchGetUserInfo(BatchGetUserInfoRequest)returns(UserInfoByteResponse);
+  rpc GetUserPlatformId(GetUserPlatformIdRequest)returns(GetUserPlatformIdResponse);
+  rpc IsIdentification(UserInfoIdRequest)returns(UserInfoSuccessResponse);
+  rpc GetWechatJsOpenid(GetWechatJsOpenidRequest)returns(GetUserWechatJsOpenidResponse);
+  rpc GetUserWechatMpOpenid(UserInfoIdRequest)returns(GetUserWechatJsOpenidResponse);
+  rpc GetUserAlipayMpOpenid(UserInfoIdRequest)returns(GetUserAlipayMpOpenidResponse);
+  rpc GetMerchantWechatMpOpenid(UserInfoIdRequest)returns(GetMerchantWechatMPOpenidResponse);
+  rpc GetUserPhone(UserInfoIdRequest)returns(GetUserPhoneResponse);
+  rpc IsRoleUsed(IsRoleUsedRequest)returns(IsRoleUsedResponse);
+  rpc SyncUserRoles(SyncUserRolesRequest)returns(SyncUserRolesResponse);
+}

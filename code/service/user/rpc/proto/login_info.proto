@@ -1,0 +1,25 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;pb";
+
+message LoginRecordRequest{
+  uint64 id = 1;
+}
+
+message LoginDeviceRequest{
+  uint64 id = 1;
+}
+
+message loginInfoResponse{
+  int32 code = 1;
+  string msg = 2;
+  bytes result = 3;  
+}
+
+
+ 
+service LoginInfo{
+  rpc getLoginRecord(LoginRecordRequest)returns(loginInfoResponse);
+  rpc getLoginDevice(LoginDeviceRequest)returns(loginInfoResponse);
+}

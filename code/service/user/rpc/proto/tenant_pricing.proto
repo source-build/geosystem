@@ -1,0 +1,53 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message GetTenantPricingRequest {
+  string TenantId = 1;
+  string Key = 2;
+}
+
+ 
+message GetTenantPricingResponse {
+  int32 Code = 1;
+  double Value = 2;
+  bool Exists = 3;
+}
+
+ 
+message GetAllTenantPricingRequest {
+  string TenantId = 1;
+}
+
+ 
+message TenantPricingItem {
+  string Key = 1;
+  double Value = 2;
+}
+
+ 
+message GetAllTenantPricingResponse {
+  int32 Code = 1;
+  repeated TenantPricingItem Items = 2;
+}
+
+ 
+message GetTenantPricingBatchRequest {
+  string TenantId = 1;
+  repeated string Keys = 2;
+}
+
+ 
+message GetTenantPricingBatchResponse {
+  int32 Code = 1;
+  map<string, double> Values = 2;
+}
+
+ 
+service TenantPricing {
+  rpc GetTenantPricing(GetTenantPricingRequest) returns (GetTenantPricingResponse);
+  rpc GetAllTenantPricing(GetAllTenantPricingRequest) returns (GetAllTenantPricingResponse);
+  rpc GetTenantPricingBatch(GetTenantPricingBatchRequest) returns (GetTenantPricingBatchResponse);
+}

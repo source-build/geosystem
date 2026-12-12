@@ -1,0 +1,56 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;onlinepb";
+
+ 
+message GetIdleDeviceRequest {}
+
+ 
+message GetIdleDeviceResponse {
+   
+  string DeviceCode = 1;
+   
+  bool Available = 2;
+}
+
+ 
+message SendDeviceRequestRequest {
+   
+  string DeviceCode = 1;
+   
+  string Action = 2;
+   
+  string Data = 3;
+   
+  int32 TimeoutSeconds = 4;
+}
+
+ 
+message SendDeviceRequestResponse {
+   
+  string Data = 1;
+}
+
+ 
+message NotifyDeviceRequest {
+   
+  string DeviceCode = 1;
+   
+  string Action = 2;
+   
+  string Data = 3;
+}
+
+ 
+message NotifyDeviceResponse {
+   
+  bool Success = 1;
+}
+
+ 
+service Device {
+  rpc GetIdleDevice(GetIdleDeviceRequest)returns(GetIdleDeviceResponse);
+  rpc SendDeviceRequest(SendDeviceRequestRequest)returns(SendDeviceRequestResponse);
+  rpc NotifyDevice(NotifyDeviceRequest)returns(NotifyDeviceResponse);
+}

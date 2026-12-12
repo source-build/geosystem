@@ -1,0 +1,30 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;geopb";
+
+message GetKnowledgeSnapshotRequest {
+  uint64 knowledge_base_id = 1;
+  string tenant_id = 2;
+  uint64 user_id = 3;
+}
+
+message GetKnowledgeSnapshotResponse {
+  int32 code = 1;
+  uint64 knowledge_base_id = 2;
+  string name = 3;
+  string company_name = 4;
+  string brand_name = 5;
+  string brand_keywords = 6;
+  string product_service = 7;
+  string product_features = 8;
+  string brand_story = 9;
+  string user_pain_points = 10;
+  string trust_endorsement = 11;
+  string customer_cases = 12;
+  string other_info = 13;
+}
+
+service KnowledgeBase {
+  rpc GetKnowledgeSnapshot(GetKnowledgeSnapshotRequest) returns (GetKnowledgeSnapshotResponse);
+}

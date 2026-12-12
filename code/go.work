@@ -1,0 +1,14 @@
+go 1.27.1
+
+use (
+	./database/init
+	./internal
+	./service/authentication
+	./service/gateway
+	./service/geo
+	./service/online
+	./service/sitebuilder
+	./service/sitehost
+	./service/system
+	./service/user
+)

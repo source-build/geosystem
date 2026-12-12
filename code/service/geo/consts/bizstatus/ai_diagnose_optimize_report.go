@@ -1,0 +1,23 @@
+package bizstatus
+
+type AIDiagnoseOptimizeReportStatus uint8
+
+const (
+	AIDiagnoseOptimizeReportStatusPending AIDiagnoseOptimizeReportStatus = iota + 1
+	AIDiagnoseOptimizeReportStatusGenerating
+	AIDiagnoseOptimizeReportStatusCompleted
+	AIDiagnoseOptimizeReportStatusFailed
+)
+
+type AIDiagnoseOptimizeReportPowerStatus uint8
+
+const (
+	AIDiagnoseOptimizeReportPowerStatusPending AIDiagnoseOptimizeReportPowerStatus = iota + 1
+	AIDiagnoseOptimizeReportPowerStatusFreezing
+	AIDiagnoseOptimizeReportPowerStatusFrozen
+	AIDiagnoseOptimizeReportPowerStatusDeducting
+	AIDiagnoseOptimizeReportPowerStatusDeducted
+	AIDiagnoseOptimizeReportPowerStatusReturning
+	AIDiagnoseOptimizeReportPowerStatusReturned
+	AIDiagnoseOptimizeReportPowerStatusException
+)

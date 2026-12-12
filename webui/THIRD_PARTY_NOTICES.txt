@@ -1,0 +1,8 @@
+src/views/biz/material/gallery/components/UnopenedGalleryIcon.vue
+Copyright - 2026 Juanes200122 (Juan Esteban), MIT License. Source: https://uiverse.io/Juanes200122/fresh-yak-92
+
+Aura AI (意境 AI) preview
+Source: 蓝鲸 GEO public edition (https://github.com/source-build/geosystem), revision c631d96973091f9ce394b59e40c63844551b1aa4.
+Copied code: src/views/auraAI/, src/layout/auraAI/, and src/layout/components/AuraAIEntry.vue. The upstream code is licensed under AGPL-3.0-only; see LICENSE-AURA-AGPL-3.0.txt. As noted in the upstream entry component, its button is adapted from the SPACE button by StealthWorm on Uiverse.io.
+Modified 2026-12-10 to isolate the read-only preview configuration, capability gate, and overlay styles.
+Bundled preview assets in public/aura-preview/ (the Aura logo, demo SVGs, and static case images) retain their upstream provenance. Case data is a sanitized demo snapshot, not live account data. The upstream code license does not grant separate rights to project names, logos, or trademarks.

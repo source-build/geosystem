@@ -1,0 +1,20 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;onlinepb";
+
+ 
+message GetUserOnlineInfoRequest {
+   
+  repeated string Uids = 1;
+}
+
+message GetUserOnlineInfoResponse {
+   
+  map<string, int64> UserOnlineInfos = 1;
+}
+
+ 
+service Sse {
+  rpc GetUserOnlineInfo(GetUserOnlineInfoRequest)returns(GetUserOnlineInfoResponse);
+}

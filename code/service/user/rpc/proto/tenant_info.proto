@@ -1,0 +1,37 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message BatchGetTenantInfoRequest {
+   
+  repeated string TenantIds = 1;
+   
+  string Fields = 2;
+}
+
+ 
+message TenantInfoByteResponse {
+  bytes Result = 1;
+}
+
+ 
+message ListNotificationTenantsRequest {}
+
+ 
+message NotificationTenant {
+  string TenantId = 1;  
+  string TenantName = 2;  
+}
+
+ 
+message ListNotificationTenantsResponse {
+  repeated NotificationTenant Tenants = 1;
+}
+
+ 
+service TenantInfo {
+  rpc ListNotificationTenants(ListNotificationTenantsRequest) returns (ListNotificationTenantsResponse);
+  rpc BatchGetTenantInfo(BatchGetTenantInfoRequest) returns (TenantInfoByteResponse);
+}

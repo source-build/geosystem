@@ -1,0 +1,41 @@
+etcd:
+  addrs:
+    - ""  # 填写：etcd 地址，如 127.0.0.1:2379
+service:
+  name: "sitebuilder"
+mq:
+  rabbitmq: ""  # 填写：RabbitMQ 连接串，如 amqp://user:pass@127.0.0.1:5672/
+postgres:
+  host: ""  # 填写：数据库/服务地址，如 127.0.0.1
+  port: "5432"
+  user: ""  # 填写：用户名
+  pass: ""  # 填写：密码
+  db: "sourcebuild-geo-sitebuilder"
+  log: "logs/postgres.log"
+redis:
+  addr: ""  # 填写：连接地址，如 127.0.0.1:6379
+  username: ""
+  pwd: ""  # 填写：密码
+  db: 0
+logger:
+  filename: "logs/app.log"
+  # 单文件最大容量,单位是MB
+  maxSize: 5
+  # 保留旧日志文件的最大天数
+  maxAge: 5
+  # 最大保留过期文件个数
+  maxBackups: 3
+  # 是否对日志文件进行压缩归档
+  compress: true
+gRPC:
+  # one-way:TLS单向认证 mTLS:TLS双向认证
+  tlsType: "mTLS"
+  # gRPC 客户端证书（API作为客户端调用其他服务时使用）
+  certFile: "keys/client.crt"
+  keyFile: "keys/client.key"
+  caFile: "keys/ca.crt"
+  serverNameOverride: "sourcebuild.cn"
+  # gRPC 服务端证书（本服务作为gRPC服务端时使用）
+  serverCertFile: "keys/server.crt"
+  serverKeyFile: "keys/server.key"
+  serverCaFile: "keys/ca.crt"

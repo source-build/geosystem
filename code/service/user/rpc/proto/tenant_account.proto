@@ -1,0 +1,41 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message CheckTenantBalanceRequest{
+  string TenantId = 1;
+  double Amount = 2;
+}
+
+ 
+message CheckTenantBalanceResponse{
+  int32 Code = 1;
+  bool Sufficient = 2;
+  double Balance = 3;
+}
+
+ 
+message TenantPowerRequest{
+  string TenantId = 1;
+  uint64 OperatorId = 2;
+  double Amount = 3;
+  string Subject = 4;
+  string BizType = 5;
+  string BizId = 6;
+  string Remarks = 7;
+}
+
+ 
+message TenantPowerResponse{
+  int32 Code = 1;
+}
+
+ 
+service TenantAccount{
+  rpc CheckTenantBalance(CheckTenantBalanceRequest)returns(CheckTenantBalanceResponse);
+  rpc TenantPreDeduct(TenantPowerRequest)returns(TenantPowerResponse);
+  rpc ReturnTenantPreDeduct(TenantPowerRequest)returns(TenantPowerResponse);
+  rpc DeductTenantFrozen(TenantPowerRequest)returns(TenantPowerResponse);
+}

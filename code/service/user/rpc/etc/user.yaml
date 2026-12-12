@@ -1,0 +1,44 @@
+etcd:
+  addrs:
+    - ""  # 填写：etcd 地址，如 127.0.0.1:2379
+service:
+  type: "rpc"
+  name: "user"
+mq:
+  rabbitmq: ""  # 填写：RabbitMQ 连接串，如 amqp://user:pass@127.0.0.1:5672/
+postgres:
+  host: ""  # 填写：数据库/服务地址，如 127.0.0.1
+  port: "5432"
+  user: ""  # 填写：用户名
+  pass: ""  # 填写：密码
+  db: "sourcebuild-geo-core"
+  log: "logs/rpc/postgres.log"
+jwt:
+  signing: ""  # 填写：JWT 签名密钥：随机字符串，网关与 user 服务必须一致
+  # 过期时间/小时
+  expiresAt: 6
+mysql:
+  address: ""  # 填写：数据库地址，如 127.0.0.1:3306
+  user: ""  # 填写：用户名
+  pass: ""  # 填写：密码
+  db: "sourcebuild-geo-user"
+  log: "logs/rpc/mysql.log"
+redis:
+  addr: ""  # 填写：连接地址，如 127.0.0.1:6379
+  username: ""
+  pwd: ""  # 填写：密码
+  db: 0
+logger:
+  filename: "logs/rpc/app.log"
+  # 单文件最大容量,单位是MB
+  maxSize: 5
+  # 保留旧日志文件的最大天数
+  maxAge: 5
+  # 最大保留过期文件个数
+  maxBackups: 3
+  # 是否对日志文件进行压缩归档
+  compress: true
+gRPC:
+  certFile: "keys/server.crt"
+  keyFile: "keys/server.key"
+  caFile: "keys/ca.crt"

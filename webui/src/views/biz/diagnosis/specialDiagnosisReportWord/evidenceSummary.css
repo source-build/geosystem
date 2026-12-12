@@ -1,0 +1,35 @@
+details > .evidence-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  list-style: none;
+  color: var(--report-amber-ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: none;
+}
+details > .evidence-summary:hover {
+  color: color-mix(in srgb, var(--report-amber-ink) 82%, #000);
+}
+.evidence-summary::-webkit-details-marker {
+  display: none;
+}
+.evidence-summary::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+  transition: transform 160ms ease;
+}
+details[open] > .evidence-summary::before {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .evidence-summary::before {
+    transition: none;
+  }
+}

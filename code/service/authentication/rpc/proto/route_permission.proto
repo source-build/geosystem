@@ -1,0 +1,34 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;pb";
+
+message EnforceRequest{
+  string sub = 1;
+  string obj = 2;
+  string act = 3;
+  string subType = 4;
+}
+
+message DistributeRoleRequest{
+  string sub = 1;
+  string role = 2;
+}
+
+message RoutePerMissionResponse{
+  int32 code = 1;
+  string msg = 2;
+  string result = 3;
+}
+
+message EnforceResponse{
+  int32 code = 1;
+  string msg = 2;
+  string result = 3;
+}
+
+ 
+service RoutePermission{
+  rpc Enforce(EnforceRequest)returns(EnforceResponse);
+  rpc DistributeRole(DistributeRoleRequest)returns(RoutePerMissionResponse);
+}

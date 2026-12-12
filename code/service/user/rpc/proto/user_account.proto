@@ -1,0 +1,72 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message CheckBalanceRequest{
+  uint64 UserId = 1;
+  double Amount = 2;
+}
+
+ 
+message CheckBalanceResponse{
+  int32 Code = 1;
+  bool Sufficient = 2;
+  double Balance = 3;
+}
+
+ 
+message GetBalanceRequest{
+  uint64 UserId = 1;
+}
+
+ 
+message GetBalanceResponse{
+  int32 Code = 1;
+  double Balance = 2;
+}
+
+ 
+message PreDeductRequest{
+  uint64 UserId = 1;
+  double Amount = 2;
+  string Subject = 3;
+  string BizType = 4;
+  string BizId = 5;
+  string Remarks = 6;
+}
+
+ 
+message PreDeductResponse{
+  int32 Code = 1;
+}
+
+ 
+message SubmissionRefundPowerRequest{
+  string TenantId = 1;
+  uint64 UserId = 2;
+  double Amount = 3;
+  string Subject = 4;
+  string BizType = 5;
+  string BizId = 6;
+  string OperationId = 7;
+  string Remarks = 8;
+}
+
+ 
+message SubmissionRefundPowerResponse{
+  int32 Code = 1;
+}
+
+ 
+service UserAccount{
+  rpc CheckBalance(CheckBalanceRequest)returns(CheckBalanceResponse);
+  rpc GetBalance(GetBalanceRequest)returns(GetBalanceResponse);
+  rpc PreDeduct(PreDeductRequest)returns(PreDeductResponse);
+  rpc ReturnPreDeduct(PreDeductRequest)returns(PreDeductResponse);
+  rpc DeductFrozen(PreDeductRequest)returns(PreDeductResponse);
+  rpc FreezeTenantRefundPower(SubmissionRefundPowerRequest)returns(SubmissionRefundPowerResponse);
+  rpc ReleaseTenantRefundPower(SubmissionRefundPowerRequest)returns(SubmissionRefundPowerResponse);
+  rpc SettleSubmissionRefund(SubmissionRefundPowerRequest)returns(SubmissionRefundPowerResponse);
+}

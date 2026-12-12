@@ -1,0 +1,39 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;systempb";
+
+ 
+message JobConfig {
+   
+  uint64 id = 1;
+   
+  string job_code = 2;
+   
+  string job_name = 3;
+   
+  string cron_spec = 4;
+   
+  bool enabled = 5;
+   
+  uint64 version = 6;
+}
+
+ 
+message GetServiceJobsRequest {
+   
+  string service_code = 1;
+}
+
+ 
+message GetServiceJobsResponse {
+   
+  int64 revision = 1;
+   
+  repeated JobConfig tasks = 2;
+}
+
+ 
+service JobConfigService {
+  rpc getServiceJobs(GetServiceJobsRequest) returns (GetServiceJobsResponse);
+}

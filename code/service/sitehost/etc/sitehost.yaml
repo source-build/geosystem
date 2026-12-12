@@ -1,0 +1,41 @@
+# 站点访问统计
+analytics:
+  enabled: true
+  # 可信反向代理来源 CIDR；直连时留空，生产经过 Nginx 时填写实际回源来源地址
+  # 例如：trustedProxies: ["203.0.113.20/32"]，示例地址需替换
+  trustedProxies: []
+
+service:
+  name: "sitehost"
+  # 容器内监听地址；宿主机端口由 Compose 的 SITEHOST_PORT 映射
+  addr: ":18080"
+  # 访客子域名基域，线上地址为 {projectId}.{baseDomain}
+  baseDomain: ""  # 填写：站点托管基础域名，如 sites.example.com
+logger:
+  filename: "logs/app.log"
+  maxSize: 50
+  maxAge: 30
+  maxBackups: 3
+  compress: true
+postgres:
+  host: ""  # 填写：数据库/服务地址，如 127.0.0.1
+  port: "5432"
+  # 建议使用只读账号，仅授予站点相关表的 SELECT
+  user: ""  # 填写：用户名
+  pass: ""  # 填写：密码
+  db: "sourcebuild-geo-sitebuilder"
+  # 空闲连接上限
+  maxIdleConns: 5
+  # 最大连接数
+  maxOpenConns: 20
+  # 连接最大复用时长（分钟）
+  connMaxLifetimeMinutes: 60
+  log: "logs/postgres.log"
+storage:
+  s3:
+    # 建议使用只读凭据，仅允许读取站点构建对象
+    endpoint: ""  # 填写：对象存储端点，如 https://cos.ap-guangzhou.myqcloud.com
+    access_key_id: ""  # 填写：对象存储 AccessKeyID
+    access_key_secret: ""  # 填写：对象存储 AccessKeySecret
+    bucket: ""  # 填写：对象存储桶名
+    url: ""  # 填写：对象存储访问地址

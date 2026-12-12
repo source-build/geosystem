@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = ".;systempb";
+
+import "google/protobuf/empty.proto";
+
+ 
+message ApiRouteItem {
+   
+  string path = 1;
+   
+  string method = 2;
+}
+
+ 
+message ReportApiRoutesRequest {
+   
+  string service = 1;
+   
+  repeated ApiRouteItem routes = 2;
+}
+
+ 
+message GetApiRoutesResponse {
+   
+  bytes result = 1;
+}
+
+ 
+service ApiResource {
+  rpc reportApiRoutes(ReportApiRoutesRequest) returns(google.protobuf.Empty);
+  rpc getApiRoutes(google.protobuf.Empty) returns(GetApiRoutesResponse);
+}

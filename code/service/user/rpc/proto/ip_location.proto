@@ -1,0 +1,25 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;userpb";
+
+ 
+message GetIpLocationRequest {
+   
+  string Ip = 1;
+}
+
+ 
+message GetIpLocationResponse {
+   
+  string Country = 1;
+   
+  string Provinces = 2;
+   
+  string City = 3;
+}
+
+ 
+service IpLocation {
+  rpc GetIpLocation(GetIpLocationRequest) returns(GetIpLocationResponse);
+}
