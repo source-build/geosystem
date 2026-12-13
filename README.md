@@ -611,12 +611,13 @@ bash code/scripts/gen-certs.sh
 
 ### 5. 启动后端服务
 
-**每条命令放在独立终端中，从仓库根目录执行。****首次部署先启动 system 的 RPC 和 API**：system API 启动时把接口资源映射写入 etcd（authentication RPC 启动强依赖该键）；system RPC 接收各 API 服务的路由上报，不先启动只会留下上报失败的错误日志，不影响服务本身。之后按「RPC → 业务 API → 在线服务与建站 → 网关」的顺序启动即可。服务会按各自目录的相对路径加载 YAML 和 `.env`，不要把所有 `go run` 都从 `code/` 目录直接执行。
+**每条命令都从仓库根目录执行，并放在独立终端中运行。** 启动时先运行 system RPC，再运行 system API。system RPC 负责接收各 API 服务上报的路由；如果它还没启动，其他 API 服务可能记录路由上报失败，但这不会阻止那些服务本身运行。首次部署时，必须等 system API 将接口资源映射写入 etcd，再启动 authentication RPC，因为认证服务启动时依赖这个键。系统服务就绪后，依次启动其余 RPC、业务 API、在线服务与建站服务、站点托管，最后启动网关。各服务会按各自目录的相对路径加载 YAML 和 `.env`，不要把所有 `go run` 命令都改成从 `code/` 目录直接执行。
 
 | 阶段 | 服务 | 命令 |
 | --- | --- | --- |
-| RPC | 认证、系统、用户、GEO | `(cd code/service/authentication && go run ./rpc)`<br>`(cd code/service/system && go run ./rpc)`<br>`(cd code/service/user && go run ./rpc)`<br>`(cd code/service/geo && go run ./rpc)` |
-| API | 认证、系统、用户、GEO | `(cd code/service/authentication && go run ./api)`<br>`(cd code/service/system && go run ./api)`<br>`(cd code/service/user && go run ./api)`<br>`(cd code/service/geo && go run ./api)` |
+| 系统服务（先启动） | system RPC、system API | `(cd code/service/system && go run ./rpc)`<br>`(cd code/service/system && go run ./api)` |
+| RPC | 认证、用户、GEO | `(cd code/service/authentication && go run ./rpc)`<br>`(cd code/service/user && go run ./rpc)`<br>`(cd code/service/geo && go run ./rpc)` |
+| API | 认证、用户、GEO | `(cd code/service/authentication && go run ./api)`<br>`(cd code/service/user && go run ./api)`<br>`(cd code/service/geo && go run ./api)` |
 | 业务服务 | 在线设备、AI 建站 | `(cd code/service/online && go run .)`<br>`(cd code/service/sitebuilder && go run .)` |
 | 站点托管 | 已发布站点访问与统计 | `(cd code/service/sitehost && go run .)` |
 | 网关 | 管理端与业务端 API 入口 | `(cd code/service/gateway && go run .)` |
